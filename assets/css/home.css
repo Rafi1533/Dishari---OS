@@ -1,0 +1,456 @@
+/* ============================================================================
+   DISHARI OS — MINIMAL WHITE + 4-ACT 3D SHATTERING STAGE
+   Developed by Zero Core
+============================================================================ */
+
+:root {
+    --bg: #ffffff;
+    --ink: #09090b;
+    --muted: #52525b;
+    --line: #e4e4e7;
+    --emerald: #10b981;
+    --blue: #2563eb;
+    --font-display: 'Syne', 'Hind Siliguri', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+/* ---------------- MINIMAL NAVBAR ---------------- */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 18px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.nav > * {
+    pointer-events: auto;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    letter-spacing: -0.02em;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+}
+
+.brand .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--emerald);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    padding: 6px 8px 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+}
+
+.chip {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.link-plain {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 6px 10px;
+}
+
+.btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 999px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-dark:hover {
+    background: #27272a;
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 999px;
+    transition: border-color 0.2s;
+}
+
+.btn-outline:hover {
+    border-color: var(--ink);
+}
+
+.btn-lg {
+    padding: 13px 26px;
+    font-size: 0.92rem;
+}
+
+/* ---------------- PINNED 4-ACT 3D SHATTER STAGE ---------------- */
+#scroll-stage {
+    height: 460vh;
+    position: relative;
+}
+
+.sticky-viewport {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+#shatter-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+body.lite-mode #shatter-canvas {
+    display: none;
+}
+
+/* Vertical Scroll Progress Dots */
+.progress-rail {
+    position: absolute;
+    left: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.p-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #d4d4d8;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.p-dot.active {
+    height: 26px;
+    background: var(--ink);
+}
+
+/* ---------------- STORY BEATS ---------------- */
+.story-beat {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    padding: 0 7vw;
+    opacity: 0;
+    transform: translateY(28px) scale(0.975);
+    filter: blur(4px);
+    transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.5s ease;
+}
+
+.story-beat.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+.story-beat.active .beat-content {
+    pointer-events: auto;
+}
+
+.beat-content {
+    max-width: 495px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 32px;
+    border-radius: 26px;
+    border: 1px solid rgba(228, 228, 231, 0.9);
+    box-shadow:
+        0 20px 50px rgba(9, 9, 11, 0.05),
+        0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.beat-content:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 26px 60px rgba(9, 9, 11, 0.08);
+}
+
+.kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--emerald);
+    margin-bottom: 10px;
+}
+
+.beat-content h1,
+.beat-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+}
+
+.beat-content p {
+    font-size: 0.98rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Mini Stats inside Beat 1 */
+.mini-stats {
+    display: flex;
+    gap: 24px;
+    padding: 14px 0;
+    margin-bottom: 22px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.mini-stats strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.mini-stats span {
+    font-size: 0.76rem;
+    color: var(--muted);
+}
+
+/* Clean Bullets inside Beat 2 */
+.clean-bullets {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--ink);
+}
+
+.clean-bullets li {
+    padding-left: 16px;
+    position: relative;
+}
+
+.clean-bullets li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--emerald);
+    position: absolute;
+    left: 0;
+    top: 8px;
+}
+
+/* SkillBridge Tag Cloud inside Beat 3 */
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-cloud span {
+    background: #f4f4f5;
+    border: 1px solid var(--line);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.scroll-cue {
+    position: absolute;
+    bottom: 24px;
+    left: 7vw;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.scroll-cue .line {
+    width: 44px;
+    height: 1px;
+    background: var(--ink);
+}
+
+/* ---------------- POST-SCROLL PORTAL STRIP ---------------- */
+.portal-strip {
+    border-top: 1px solid var(--line);
+    padding: 72px 7vw;
+    background: #fafafa;
+}
+
+.strip-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.strip-head {
+    margin-bottom: 28px;
+}
+
+.strip-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.portal-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.p-card {
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.p-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--ink);
+}
+
+.p-card strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+}
+
+.p-card span {
+    font-size: 0.84rem;
+    color: var(--muted);
+}
+
+/* ---------------- MINIMAL FOOTER ---------------- */
+.footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 7vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    color: var(--muted);
+    background: #fff;
+}
+
+.footer strong {
+    color: var(--ink);
+}
+
+@media (max-width: 960px) {
+    .nav { padding: 14px 16px; }
+    .progress-rail { display: none; }
+    .story-beat {
+        align-items: flex-end;
+        padding: 0 18px 56px;
+    }
+    .beat-content {
+        max-width: 100%;
+        padding: 22px;
+    }
+    .portal-pills {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
